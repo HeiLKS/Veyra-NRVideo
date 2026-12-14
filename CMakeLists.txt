@@ -2162,6 +2162,12 @@ target_compile_features(veyra_hdr_tuning_tests PRIVATE cxx_std_20)
 target_include_directories(veyra_hdr_tuning_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 # veyra_base carries /utf-8 and NOMINMAX (PresetLibrary.cpp has Chinese literals and uses std::max).
 target_link_libraries(veyra_hdr_tuning_tests PRIVATE veyra_base)
+# Local helper: seeds the PS5 stream preset into a data directory (not shipped).
+add_executable(veyra_ps5_preset_seed tools/ps5-preset/SeedPs5Preset.cpp src/engine/PresetLibrary.cpp src/engine/EffectChain.cpp)
+target_compile_features(veyra_ps5_preset_seed PRIVATE cxx_std_20)
+target_include_directories(veyra_ps5_preset_seed PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_link_libraries(veyra_ps5_preset_seed PRIVATE veyra_base)
+target_link_options(veyra_ps5_preset_seed PRIVATE /STACK:33554432)
 target_link_options(veyra_hdr_tuning_tests PRIVATE /STACK:33554432)
   target_compile_features(veyra_preset_library_tests PRIVATE cxx_std_20)
   target_include_directories(veyra_preset_library_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
