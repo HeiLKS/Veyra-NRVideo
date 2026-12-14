@@ -115,6 +115,10 @@ bool RemotePlaySessionSource::connect(RemotePlayConnectDesc desc,std::stop_token
 }
 void RemotePlaySessionSource::run(std::stop_token stop, RemotePlayConnectDesc desc) {
     alive_.store(true);
+    // The decode owner feeds the live picture: keep it ahead of normal-priority work
+    // under CPU load. VEYRA_NO_DECODE_PRIORITY=1 leaves it at normal priority (A/B).
+    if (GetEnvironmentVariableW(L"VEYRA_NO_DECODE_PRIORITY", nullptr, 0) == 0)
+        SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
     RemotePlaySource source;
     // Remote registration and the data-channel NAT handshake follow the control
     // handshake. Allow their bounded PSN waits before declaring no first frame.

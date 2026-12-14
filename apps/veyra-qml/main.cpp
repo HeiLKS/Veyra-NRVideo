@@ -42,6 +42,8 @@
 #include <QStandardPaths>
 
 #include <windows.h>
+#include <timeapi.h>
+#pragma comment(lib, "winmm.lib")
 #include <shellapi.h>
 #include <shobjidl.h>
 #include <dbghelp.h>
@@ -1779,7 +1781,20 @@ static int runApplication(int argc, char** argv, QString& restartProgram, QStrin
     return rc;
 }
 
+namespace {
+// 1 ms system timer resolution for the whole process, so every Sleep/sleep_for and
+// timed wait on the live path (decode owner, pad, audio feeder) wakes on time
+// instead of on the default 15.6 ms tick. VEYRA_NO_TIMER_RESOLUTION=1 skips it (A/B).
+struct TimerResolution {
+    bool raised = false;
+    TimerResolution() {
+        if (GetEnvironmentVariableW(L"VEYRA_NO_TIMER_RESOLUTION", nullptr, 0) == 0) raised = timeBeginPeriod(1) == TIMERR_NOERROR;
+    }
+    ~TimerResolution() { if (raised) timeEndPeriod(1); }
+};
+}
 int main(int argc, char** argv) {
+    const TimerResolution timerResolution;
     if (argc >= 2 && std::strcmp(argv[1], "--gamesub-self-test") == 0)
         return veyra::ui::runGameSubSelfTest(argc, argv);
     if (argc == 2 && std::strcmp(argv[1], "--read-live-captions") == 0)

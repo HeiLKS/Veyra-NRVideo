@@ -223,6 +223,10 @@ bool RemotePlaySource::openDecoder(remoteplay::Codec codec, std::uint32_t width,
     codecContext_->max_pixels = 1920LL * 1088;
     codecContext_->thread_count = 1;
     codecContext_->thread_type = FF_THREAD_FRAME | FF_THREAD_SLICE;
+    // Output each picture as soon as it is decoded (no reorder wait).
+    // VEYRA_NO_DECODE_LOW_DELAY=1 restores the default (A/B).
+    if (GetEnvironmentVariableW(L"VEYRA_NO_DECODE_LOW_DELAY", nullptr, 0) == 0)
+        codecContext_->flags |= AV_CODEC_FLAG_LOW_DELAY;
 #ifdef _WIN32
     if(decodeMode_!=RemotePlayConnectDesc::DecodeMode::Software&&!hardwareFallback_&&decodeDevice_){
         AVBufferRef* device=av_hwdevice_ctx_alloc(AV_HWDEVICE_TYPE_D3D12VA);

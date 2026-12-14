@@ -1,0 +1,201 @@
+2026-12-14 22:28:53,909 - aqt.main - INFO - installer 29092 aqtinstall(aqt) v3.3.0 on Python 3.14.3 [CPython MSC v.1944 64 bit (AMD64)]
+2026-12-14 22:28:53,909 - aqt.helper - DEBUG - helper 29092 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/Updates.xml.sha256
+2026-12-14 22:28:54,709 - aqt.helper - DEBUG - helper 29092 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/extensions/qtwebengine/683/msvc2022_64/Updates.xml.sha256
+2026-12-14 22:28:55,464 - aqt.archives - INFO - archives 29092 Found extension qtwebengine
+2026-12-14 22:28:55,464 - aqt.helper - DEBUG - helper 29092 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/extensions/qtpdf/683/msvc2022_64/Updates.xml.sha256
+2026-12-14 22:28:56,176 - aqt.archives - INFO - archives 29092 Found extension qtpdf
+2026-12-14 22:28:56,719 - aqt.helper - DEBUG - helper 3044 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qtbase-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z.sha256
+2026-12-14 22:28:56,720 - aqt.helper - DEBUG - helper 8756 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qtsvg-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z.sha256
+2026-12-14 22:28:56,721 - aqt.helper - DEBUG - helper 18248 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qttools-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z.sha256
+2026-12-14 22:28:56,722 - aqt.helper - DEBUG - helper 9140 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qtdeclarative-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z.sha256
+2026-12-14 22:28:57,193 - aqt.helper - INFO - helper 18248 Downloading qttools...
+2026-12-14 22:28:57,197 - aqt.helper - INFO - helper 8756 Downloading qtsvg...
+2026-12-14 22:28:57,193 - aqt.installer - DEBUG - installer 18248 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qttools-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z
+2026-12-14 22:28:57,197 - aqt.installer - DEBUG - installer 8756 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qtsvg-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z
+2026-12-14 22:28:57,201 - aqt.helper - INFO - helper 9140 Downloading qtdeclarative...
+2026-12-14 22:28:57,201 - aqt.helper - INFO - helper 3044 Downloading qtbase...
+2026-12-14 22:28:57,201 - aqt.installer - DEBUG - installer 9140 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qtdeclarative-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z
+2026-12-14 22:28:57,202 - aqt.installer - DEBUG - installer 3044 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qtbase-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z
+2026-12-14 22:28:57,671 - aqt.helper - DEBUG - helper 8756 Asked to redirect(302) to: https://mirrors.20i.com/pub/qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qtsvg-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z
+2026-12-14 22:28:57,671 - aqt.helper - INFO - helper 8756 Redirected: mirrors.20i.com
+2026-12-14 22:28:57,679 - aqt.helper - DEBUG - helper 9140 Asked to redirect(302) to: https://mirrors.20i.com/pub/qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qtdeclarative-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z
+2026-12-14 22:28:57,679 - aqt.helper - INFO - helper 9140 Redirected: mirrors.20i.com
+2026-12-14 22:28:57,682 - aqt.helper - DEBUG - helper 3044 Asked to redirect(302) to: https://mirrors.20i.com/pub/qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qtbase-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z
+2026-12-14 22:28:57,682 - aqt.helper - INFO - helper 3044 Redirected: mirrors.20i.com
+2026-12-14 22:28:57,684 - aqt.helper - DEBUG - helper 18248 Asked to redirect(302) to: https://mirrors.20i.com/pub/qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qttools-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z
+2026-12-14 22:28:57,684 - aqt.helper - INFO - helper 18248 Redirected: mirrors.20i.com
+2026-12-14 22:28:58,440 - aqt.installer - INFO - installer 8756 Finished installation of qtsvg-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z in 1.72307210
+2026-12-14 22:28:58,453 - aqt.helper - DEBUG - helper 8756 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qttranslations-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z.sha256
+2026-12-14 22:28:59,033 - aqt.helper - INFO - helper 8756 Downloading qttranslations...
+2026-12-14 22:28:59,033 - aqt.installer - DEBUG - installer 8756 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qttranslations-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z
+2026-12-14 22:28:59,696 - aqt.helper - DEBUG - helper 8756 Asked to redirect(302) to: https://mirrors.20i.com/pub/qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qttranslations-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z
+2026-12-14 22:28:59,696 - aqt.helper - INFO - helper 8756 Redirected: mirrors.20i.com
+2026-12-14 22:29:01,042 - aqt.installer - INFO - installer 8756 Finished installation of qttranslations-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z in 2.59116530
+2026-12-14 22:29:01,060 - aqt.helper - DEBUG - helper 8756 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308d3dcompiler_47-x64.7z.sha256
+2026-12-14 22:29:01,556 - aqt.helper - INFO - helper 8756 Downloading d3dcompiler_47...
+2026-12-14 22:29:01,557 - aqt.installer - DEBUG - installer 8756 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308d3dcompiler_47-x64.7z
+2026-12-14 22:29:02,075 - aqt.installer - INFO - installer 18248 Finished installation of qttools-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z in 5.35491470
+2026-12-14 22:29:02,096 - aqt.helper - DEBUG - helper 18248 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308opengl32sw-64-mesa_11_2_2-signed_sha256.7z.sha256
+2026-12-14 22:29:02,108 - aqt.helper - DEBUG - helper 8756 Asked to redirect(302) to: https://mirrors.20i.com/pub/qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308d3dcompiler_47-x64.7z
+2026-12-14 22:29:02,108 - aqt.helper - INFO - helper 8756 Redirected: mirrors.20i.com
+2026-12-14 22:29:02,507 - aqt.helper - INFO - helper 18248 Downloading opengl32sw...
+2026-12-14 22:29:02,507 - aqt.installer - DEBUG - installer 18248 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308opengl32sw-64-mesa_11_2_2-signed_sha256.7z
+2026-12-14 22:29:02,798 - aqt.installer - INFO - installer 8756 Finished installation of d3dcompiler_47-x64.7z in 1.73970180
+2026-12-14 22:29:02,870 - aqt.helper - DEBUG - helper 18248 Asked to redirect(302) to: https://mirrors.20i.com/pub/qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308opengl32sw-64-mesa_11_2_2-signed_sha256.7z
+2026-12-14 22:29:02,870 - aqt.helper - INFO - helper 18248 Redirected: mirrors.20i.com
+2026-12-14 22:29:03,911 - aqt.installer - INFO - installer 18248 Finished installation of opengl32sw-64-mesa_11_2_2-signed_sha256.7z in 1.81732430
+2026-12-14 22:29:07,277 - aqt.installer - INFO - installer 3044 Finished installation of qtbase-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z in 10.55960210
+2026-12-14 22:29:21,943 - aqt.installer - INFO - installer 9140 Finished installation of qtdeclarative-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z in 25.22315320
+2026-12-14 22:29:22,188 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\bin\qmake.exe
+2026-12-14 22:29:22,194 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Concurrent.prl
+2026-12-14 22:29:22,195 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Concurrentd.prl
+2026-12-14 22:29:22,196 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Core.prl
+2026-12-14 22:29:22,196 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Cored.prl
+2026-12-14 22:29:22,197 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6DBus.prl
+2026-12-14 22:29:22,197 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6DBusd.prl
+2026-12-14 22:29:22,198 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Designer.prl
+2026-12-14 22:29:22,198 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6DesignerComponents.prl
+2026-12-14 22:29:22,199 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6DesignerComponentsd.prl
+2026-12-14 22:29:22,200 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Designerd.prl
+2026-12-14 22:29:22,200 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6DeviceDiscoverySupport.prl
+2026-12-14 22:29:22,201 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6DeviceDiscoverySupportd.prl
+2026-12-14 22:29:22,201 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6EntryPoint.prl
+2026-12-14 22:29:22,202 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6EntryPointd.prl
+2026-12-14 22:29:22,202 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6ExampleIcons.prl
+2026-12-14 22:29:22,203 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6ExampleIconsd.prl
+2026-12-14 22:29:22,203 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6ExamplesAssetDownloader.prl
+2026-12-14 22:29:22,204 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6ExamplesAssetDownloaderd.prl
+2026-12-14 22:29:22,204 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6FbSupport.prl
+2026-12-14 22:29:22,205 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6FbSupportd.prl
+2026-12-14 22:29:22,205 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Gui.prl
+2026-12-14 22:29:22,206 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Guid.prl
+2026-12-14 22:29:22,206 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Help.prl
+2026-12-14 22:29:22,207 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Helpd.prl
+2026-12-14 22:29:22,208 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsAnimation.prl
+2026-12-14 22:29:22,208 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsAnimationd.prl
+2026-12-14 22:29:22,208 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsFolderListModel.prl
+2026-12-14 22:29:22,209 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsFolderListModeld.prl
+2026-12-14 22:29:22,209 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsPlatform.prl
+2026-12-14 22:29:22,210 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsPlatformd.prl
+2026-12-14 22:29:22,210 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsQmlModels.prl
+2026-12-14 22:29:22,211 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsQmlModelsd.prl
+2026-12-14 22:29:22,211 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsSettings.prl
+2026-12-14 22:29:22,212 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsSettingsd.prl
+2026-12-14 22:29:22,212 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsSharedImage.prl
+2026-12-14 22:29:22,212 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsSharedImaged.prl
+2026-12-14 22:29:22,213 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsWavefrontMesh.prl
+2026-12-14 22:29:22,214 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6LabsWavefrontMeshd.prl
+2026-12-14 22:29:22,214 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Network.prl
+2026-12-14 22:29:22,215 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Networkd.prl
+2026-12-14 22:29:22,215 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6OpenGL.prl
+2026-12-14 22:29:22,216 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6OpenGLd.prl
+2026-12-14 22:29:22,216 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6OpenGLWidgets.prl
+2026-12-14 22:29:22,217 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6OpenGLWidgetsd.prl
+2026-12-14 22:29:22,217 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6PacketProtocol.prl
+2026-12-14 22:29:22,218 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6PacketProtocold.prl
+2026-12-14 22:29:22,218 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6PrintSupport.prl
+2026-12-14 22:29:22,219 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6PrintSupportd.prl
+2026-12-14 22:29:22,220 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Qml.prl
+2026-12-14 22:29:22,220 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlAssetDownloader.prl
+2026-12-14 22:29:22,221 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlAssetDownloaderd.prl
+2026-12-14 22:29:22,221 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlCompiler.prl
+2026-12-14 22:29:22,222 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlCompilerd.prl
+2026-12-14 22:29:22,222 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlCore.prl
+2026-12-14 22:29:22,223 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlCored.prl
+2026-12-14 22:29:22,224 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Qmld.prl
+2026-12-14 22:29:22,224 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlDebug.prl
+2026-12-14 22:29:22,225 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlDebugd.prl
+2026-12-14 22:29:22,225 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlDom.prl
+2026-12-14 22:29:22,225 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlDomd.prl
+2026-12-14 22:29:22,226 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlLocalStorage.prl
+2026-12-14 22:29:22,226 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlLocalStoraged.prl
+2026-12-14 22:29:22,227 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlLS.prl
+2026-12-14 22:29:22,227 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlLSd.prl
+2026-12-14 22:29:22,228 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlMeta.prl
+2026-12-14 22:29:22,229 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlMetad.prl
+2026-12-14 22:29:22,229 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlModels.prl
+2026-12-14 22:29:22,230 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlModelsd.prl
+2026-12-14 22:29:22,230 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlNetwork.prl
+2026-12-14 22:29:22,231 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlNetworkd.prl
+2026-12-14 22:29:22,232 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlToolingSettings.prl
+2026-12-14 22:29:22,232 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlToolingSettingsd.prl
+2026-12-14 22:29:22,233 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlTypeRegistrar.prl
+2026-12-14 22:29:22,233 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlTypeRegistrard.prl
+2026-12-14 22:29:22,234 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlWorkerScript.prl
+2026-12-14 22:29:22,234 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlWorkerScriptd.prl
+2026-12-14 22:29:22,235 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlXmlListModel.prl
+2026-12-14 22:29:22,235 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QmlXmlListModeld.prl
+2026-12-14 22:29:22,236 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Quick.prl
+2026-12-14 22:29:22,237 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2.prl
+2026-12-14 22:29:22,237 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Basic.prl
+2026-12-14 22:29:22,238 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Basicd.prl
+2026-12-14 22:29:22,238 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2BasicStyleImpl.prl
+2026-12-14 22:29:22,239 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2BasicStyleImpld.prl
+2026-12-14 22:29:22,239 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2d.prl
+2026-12-14 22:29:22,240 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2FluentWinUI3StyleImpl.prl
+2026-12-14 22:29:22,240 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2FluentWinUI3StyleImpld.prl
+2026-12-14 22:29:22,241 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Fusion.prl
+2026-12-14 22:29:22,241 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Fusiond.prl
+2026-12-14 22:29:22,242 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2FusionStyleImpl.prl
+2026-12-14 22:29:22,242 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2FusionStyleImpld.prl
+2026-12-14 22:29:22,243 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Imagine.prl
+2026-12-14 22:29:22,243 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Imagined.prl
+2026-12-14 22:29:22,244 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2ImagineStyleImpl.prl
+2026-12-14 22:29:22,244 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2ImagineStyleImpld.prl
+2026-12-14 22:29:22,245 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Impl.prl
+2026-12-14 22:29:22,245 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Impld.prl
+2026-12-14 22:29:22,246 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Material.prl
+2026-12-14 22:29:22,247 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Materiald.prl
+2026-12-14 22:29:22,247 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2MaterialStyleImpl.prl
+2026-12-14 22:29:22,247 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2MaterialStyleImpld.prl
+2026-12-14 22:29:22,248 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Universal.prl
+2026-12-14 22:29:22,248 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2Universald.prl
+2026-12-14 22:29:22,249 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2UniversalStyleImpl.prl
+2026-12-14 22:29:22,249 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2UniversalStyleImpld.prl
+2026-12-14 22:29:22,250 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2WindowsStyleImpl.prl
+2026-12-14 22:29:22,250 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControls2WindowsStyleImpld.prl
+2026-12-14 22:29:22,251 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControlsTestUtils.prl
+2026-12-14 22:29:22,251 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickControlsTestUtilsd.prl
+2026-12-14 22:29:22,252 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Quickd.prl
+2026-12-14 22:29:22,252 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickDialogs2.prl
+2026-12-14 22:29:22,253 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickDialogs2d.prl
+2026-12-14 22:29:22,253 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickDialogs2QuickImpl.prl
+2026-12-14 22:29:22,253 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickDialogs2QuickImpld.prl
+2026-12-14 22:29:22,254 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickDialogs2Utils.prl
+2026-12-14 22:29:22,254 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickDialogs2Utilsd.prl
+2026-12-14 22:29:22,255 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickEffects.prl
+2026-12-14 22:29:22,256 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickEffectsd.prl
+2026-12-14 22:29:22,256 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickLayouts.prl
+2026-12-14 22:29:22,257 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickLayoutsd.prl
+2026-12-14 22:29:22,257 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickParticles.prl
+2026-12-14 22:29:22,258 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickParticlesd.prl
+2026-12-14 22:29:22,258 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickShapes.prl
+2026-12-14 22:29:22,259 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickShapesd.prl
+2026-12-14 22:29:22,260 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickTemplates2.prl
+2026-12-14 22:29:22,260 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickTemplates2d.prl
+2026-12-14 22:29:22,260 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickTest.prl
+2026-12-14 22:29:22,261 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickTestd.prl
+2026-12-14 22:29:22,261 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickTestUtils.prl
+2026-12-14 22:29:22,262 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickTestUtilsd.prl
+2026-12-14 22:29:22,263 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickVectorImage.prl
+2026-12-14 22:29:22,263 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickVectorImaged.prl
+2026-12-14 22:29:22,264 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickVectorImageGenerator.prl
+2026-12-14 22:29:22,264 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickVectorImageGeneratord.prl
+2026-12-14 22:29:22,265 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickWidgets.prl
+2026-12-14 22:29:22,265 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6QuickWidgetsd.prl
+2026-12-14 22:29:22,266 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Sql.prl
+2026-12-14 22:29:22,266 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Sqld.prl
+2026-12-14 22:29:22,267 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Svg.prl
+2026-12-14 22:29:22,267 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Svgd.prl
+2026-12-14 22:29:22,267 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6SvgWidgets.prl
+2026-12-14 22:29:22,268 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6SvgWidgetsd.prl
+2026-12-14 22:29:22,269 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Test.prl
+2026-12-14 22:29:22,269 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Testd.prl
+2026-12-14 22:29:22,270 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6UiTools.prl
+2026-12-14 22:29:22,270 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6UiToolsd.prl
+2026-12-14 22:29:22,270 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Widgets.prl
+2026-12-14 22:29:22,271 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Widgetsd.prl
+2026-12-14 22:29:22,271 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Xml.prl
+2026-12-14 22:29:22,272 - aqt.updater - INFO - updater 29092 Patching C:\Users\heilk\Documents\VeyraNR\deps\qt\6.8.3\msvc2022_64\lib\Qt6Xmld.prl
+2026-12-14 22:29:22,273 - aqt.main - INFO - installer 29092 Finished installation
+2026-12-14 22:29:22,273 - aqt.main - INFO - installer 29092 Time elapsed: 28.36437320 second
