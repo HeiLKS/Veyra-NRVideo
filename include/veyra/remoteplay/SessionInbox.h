@@ -55,6 +55,9 @@ public:
     void finishStop(); // Only after actual backend stop/join, not from a callback.
     bool decodedFrameReady(Generation);
     std::optional<QueuedVideo> tryVideo(HostTime now);
+    // Decoder owner: block until an access unit is queued, the ingress closes or the
+    // timeout passes. True when one is queued. Does not hold the inbox lock while waiting.
+    bool waitForVideo(std::chrono::milliseconds timeout);
     std::optional<PcmBlock> tryAudio();
     bool queueLoginPin(uint64_t requestId,std::string_view pin);
     uint64_t takeLoginPin(std::array<char,4>& pin);

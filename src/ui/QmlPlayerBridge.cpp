@@ -1074,6 +1074,10 @@ QmlPlayerBridge::~QmlPlayerBridge() {
     impl_->streamInput->releasePs5();
     impl_->streamInput->capture(false);
 #endif
+#ifdef VEYRA_ENABLE_REMOTEPLAY
+    // The PS5 pad thread calls into the engine: join it while the engine is alive.
+    impl_->stopPadThread();
+#endif
     // Before anything is torn down: this reads the playback position.
     // The overlay is a child window: it has to go before the video window does.
     impl_->prefs[QStringLiteral("autoWindowsHdr")] = impl_->prefBool("autoWindowsHdr", false);

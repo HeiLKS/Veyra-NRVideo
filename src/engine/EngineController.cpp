@@ -2241,7 +2241,13 @@ void EngineController::run(HWND window,std::wstring path,PlayerOptions options,s
             LiveFgRejectionHold fgRejectionHold;uint64_t fgHeldPairs=0,fgHeldProbes=0;
             // VEYRA_TEST_ADAPTIVE_SCREEN_PHASE=1 and VEYRA_TEST_ARRIVAL_JITTER_MS=<sd> give
             // window capture what a USB card has: this phase and a late callback.
-            const bool adaptiveCapturePhase=(physicalCapture||testReplayAsCard||(isScreen&&GetEnvironmentVariableW(L"VEYRA_TEST_ADAPTIVE_SCREEN_PHASE",nullptr,0)>0))&&GetEnvironmentVariableW(L"VEYRA_TEST_LEGACY_CAPTURE_PHASE",nullptr,0)==0;
+            // Streams (PS5 / Xbox / Moonlight) use it too: B is shown at the P95 readiness after
+            // decode + 0.5 ms (+ LiveDeadlineMargin) instead of one whole source frame + base cost
+            // after decode. The pair interval is the kept cadence (33.3 ms with 60->30 or dedup).
+            // VEYRA_DISABLE_ADAPTIVE_STREAM_PHASE=1 restores the fixed stream phase for A/B.
+            const bool adaptiveStreamPhase=isStream&&GetEnvironmentVariableW(L"VEYRA_DISABLE_ADAPTIVE_STREAM_PHASE",nullptr,0)==0;
+            const bool adaptiveCapturePhase=(physicalCapture||testReplayAsCard||adaptiveStreamPhase||(isScreen&&GetEnvironmentVariableW(L"VEYRA_TEST_ADAPTIVE_SCREEN_PHASE",nullptr,0)>0))&&GetEnvironmentVariableW(L"VEYRA_TEST_LEGACY_CAPTURE_PHASE",nullptr,0)==0;
+            if(isStream)veyra::log::info("live-phase",std::format("stream adaptivePhase={} (VEYRA_DISABLE_ADAPTIVE_STREAM_PHASE=1 restores one source frame + base cost after decode)",adaptiveCapturePhase));
             static const double testArrivalJitterMs=[]{wchar_t v[16]{};return GetEnvironmentVariableW(L"VEYRA_TEST_ARRIVAL_JITTER_MS",v,16)?std::clamp(_wtof(v),0.0,10.0):0.0;}();
             uint32_t testArrivalSeed=7;int64_t testCardStart=0,testCardFirstSample=0;
             const unsigned testReplayDropEvery=[]{wchar_t value[16]{};return GetEnvironmentVariableW(L"VEYRA_TEST_REPLAY_DROP_EVERY",value,16)?unsigned(std::clamp(_wtoi(value),0,120)):0u;}();
@@ -5979,7 +5985,9 @@ void EngineController::run(HWND window,std::wstring path,PlayerOptions options,s
                     watch->captureArrival=captureArrival;watch->presentationGeneration=jobGeneration;
                     // Learn enough phase for early content-clock deadlines on late capture slots.
                     // Never feed stretched hitch pairs into steady-state pairLatency (#401).
-                    watch->phaseAnchor=precedingHalfRatePair?0:smoothContentAnchor?presentAnchorFor(out.batch.b100ns):captureArrival;
+                    // A stream pair is presented from decode completion (liveInputReady), so its
+                    // readiness is learned from there too; elsewhere liveInputReady==captureArrival.
+                    watch->phaseAnchor=precedingHalfRatePair?0:smoothContentAnchor?presentAnchorFor(out.batch.b100ns):liveInputReady;
                     watch->nominalInterval=nominalPhaseInterval;
                     watch->stretchedPair=stretchedPair;
                     watch->smoothPromoted3x=smoothPromoted3x;

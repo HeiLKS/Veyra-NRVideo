@@ -130,6 +130,8 @@ namespace Gdiplus { using std::min; using std::max; }
 #include <set>
 #include <mutex>
 #include <thread>
+#include <format>
+#include <chrono>
 #include "veyra/pipeline/ColorGradeTables.h"
 #include "veyra/ui/PlaybackPowerGuard.h"
 #include "veyra/gfx/XessMfgUnlock.h"
@@ -628,7 +630,7 @@ struct QmlPlayerBridge::Impl {
             l2AutoCalStatus = QmlPlayerBridge::tr("检测到右摇杆移动，已取消自动校准。");
         } else if (l2AutoCalStage == 1) {
             if (l2Held) {
-                controller.calibrate();
+                { std::lock_guard lock(padMutex); controller.calibrate(); }
                 l2AutoCalStage = 2;
                 l2AutoCalSamples = 0;
                 l2AutoCalPeakNoise = 0.0;
@@ -664,13 +666,79 @@ struct QmlPlayerBridge::Impl {
     // source that just ended never cuts off the pad the next source started using.
     enum PadUser : unsigned { PadPs5 = 1, PadPs5Control = 2, PadMoonlight = 4, PadXbox = 8 };
     unsigned padUsers = 0;
-    bool acquirePad(unsigned user) {
+    std::mutex padMutex; // guards `controller` against the PS5 pad thread below
+#ifdef VEYRA_ENABLE_REMOTEPLAY
+    // PS5 stream pad thread: when the PS5 stream is the only pad user, SDL is
+    // initialised, polled every 1 ms, fed back and shut down on this one thread,
+    // and every poll goes straight to the session (which sends a changed state at
+    // once). The UI timer keeps focus and gyro calibration. Any other pad user
+    // stops the thread first and the PS5 stream falls back to the 4 ms UI poll.
+    // While the thread runs, UI uses of `controller` take padMutex.
+    // VEYRA_LEGACY_PAD_POLL=1 keeps the 4 ms UI poll for A/B.
+    std::atomic<bool> padFocused{false};
+    remoteplay::ControllerState padLatest;   // padMutex: last poll, for gyro calibration
+    uint64_t padLatestSeq = 0, padSeenSeq = 0;
+    std::jthread padThread;
+    static bool legacyPadPoll() {
+        static const bool legacy = GetEnvironmentVariableW(L"VEYRA_LEGACY_PAD_POLL", nullptr, 0) > 0;
+        return legacy;
+    }
+    bool padThreadActive() const { return padThread.joinable(); }
+    void stopPadThread() {
+        if (!padThread.joinable()) return;
+        padThread.request_stop();
+        padThread.join();
+        padThread = {};
+    }
+    void startPadThread(bool focused) {
+        padFocused.store(focused);
+        padThread = std::jthread([this](std::stop_token stop) {
+            SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST);
+            const auto timer = std::unique_ptr<void, decltype(&CloseHandle)>(
+                CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION, TIMER_ALL_ACCESS), &CloseHandle);
+            bool ok = false;
+            { std::lock_guard lock(padMutex); ok = controller.start(); controller.setFollowLastPressed(false); }
+            veyra::log::info("remoteplay-input", std::format("pad thread started ok={} period=1ms highResTimer={}", ok, timer != nullptr));
+            auto due = std::chrono::steady_clock::now();
+            while (!stop.stop_requested()) {
+                const bool focused = padFocused.load();
+                remoteplay::ControllerState physical;
+                { std::lock_guard lock(padMutex); physical = controller.poll(focused); padLatest = physical; ++padLatestSeq; }
+                engine.remotePlayController(physical);
+                const auto feedback = engine.remotePlayFeedback();
+                { std::lock_guard lock(padMutex); controller.feedback(feedback, focused); }
+                const auto now = std::chrono::steady_clock::now();
+                do { due += std::chrono::milliseconds(1); } while (due <= now);
+                LARGE_INTEGER timeout; timeout.QuadPart = -std::max<int64_t>(1, std::chrono::duration_cast<std::chrono::microseconds>(due - now).count()) * 10;
+                if (timer && SetWaitableTimer(timer.get(), &timeout, 0, nullptr, nullptr, FALSE)) WaitForSingleObject(timer.get(), 5);
+                else std::this_thread::sleep_until(due);
+            }
+            std::lock_guard lock(padMutex);
+            controller.stop();
+        });
+    }
+#endif
+    bool acquirePad(unsigned user, bool focused = false) {
+#ifdef VEYRA_ENABLE_REMOTEPLAY
+        if (user == PadPs5 && !legacyPadPoll() && (padUsers & ~unsigned(PadPs5)) == 0) {
+            padUsers |= user;
+            if (!padThreadActive()) startPadThread(focused);
+            return true; // the thread logs its own SDL initialisation result
+        }
+        // Another user polls on the UI thread: SDL goes back there.
+        stopPadThread();
+#else
+        (void)focused;
+#endif
         const bool ok = controller.start(); // no-op once initialized
         padUsers |= user;
         controller.setFollowLastPressed((padUsers & (PadPs5Control | PadXbox)) != 0);
         return ok;
     }
     void releasePad(unsigned user) {
+#ifdef VEYRA_ENABLE_REMOTEPLAY
+        if (user == PadPs5) stopPadThread(); // the thread stops SDL itself
+#endif
         padUsers &= ~user;
         if (!padUsers) controller.stop();
         else controller.setFollowLastPressed((padUsers & (PadPs5Control | PadXbox)) != 0);

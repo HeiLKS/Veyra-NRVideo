@@ -59,7 +59,7 @@ QVariantMap QmlPlayerBridge::ps5() const {
     out["canStandby"] = ending.canEnd && ending.connected;
     out["ending"] = ending.ending;
     out["endMessage"] = ps5EndMessage(ending);
-    const auto c = impl_->controller.capabilities();
+    const auto c = [&] { std::lock_guard lock(impl_->padMutex); return impl_->controller.capabilities(); }();
     out["controller"] = c.connected;
     out["pad"] = c.connected ? QString::fromStdString(c.name) : QString{};
     out["gyro"] = c.gyro && c.accel;
@@ -372,7 +372,7 @@ void QmlPlayerBridge::tickXbox() {
         i.xboxTimer->stop();
         i.releasePad(Impl::PadXbox);
     }
-    const auto c = i.controller.capabilities();
+    const auto c = [&] { std::lock_guard lock(i.padMutex); return i.controller.capabilities(); }();
     const int transportEngine = (control.requested && (control.stream.transportEngine == 1 || control.stream.transportEngine == 2))
         ? control.stream.transportEngine
         : i.xbox->state().value("transportEngine", 1).toInt();
@@ -669,6 +669,7 @@ QVariantList QmlPlayerBridge::gamepadButtonMap() const {
 }
 void QmlPlayerBridge::applySavedGamepadButtonMap() {
 #if defined(VEYRA_ENABLE_REMOTEPLAY) || defined(VEYRA_ENABLE_XBOX)
+    std::lock_guard padLock(impl_->padMutex);
     impl_->controller.setButtonMap(gamepadMapFromList(impl_->prefs.value(QStringLiteral("gamepadButtonMap")).toList()));
 #else
     (void)impl_;
@@ -696,7 +697,7 @@ bool QmlPlayerBridge::commitGamepadButtonMap(const QVariantList& targets) {
         return false;
     }
 #if defined(VEYRA_ENABLE_REMOTEPLAY) || defined(VEYRA_ENABLE_XBOX)
-    impl_->controller.setButtonMap(*parsed);
+    { std::lock_guard padLock(impl_->padMutex); impl_->controller.setButtonMap(*parsed); }
 #endif
     emit gamepadButtonMapChanged();
     return true;
@@ -882,13 +883,15 @@ bool QmlPlayerBridge::ps5Connect(bool startupFullscreen) {
         i.engine.openRemotePlay(i.videoWindow, std::move(*request), i.options);
         bindOpeningSession(startupFullscreen);
         refreshSubtitles({});
-        // Controller forwarding at 4 ms with a precise timer, matching Xbox and
-        // Moonlight. poll() keeps the latest sticks and buttons and queues the
-        // motion samples from this interval; the session still sends one state
-        // per 4 ms. View-only leaves the pad to the PS5.
-        // Started with the session: the poll stops the pad when no session runs.
+        // Controller forwarding: by default the pad thread (Impl::startPadThread)
+        // polls SDL every 1 ms and hands each state to the session, which sends a
+        // changed state at once and keeps a 4 ms resend. This 4 ms UI timer then only
+        // carries focus, gyro calibration and the end of the session. With another
+        // pad user, or VEYRA_LEGACY_PAD_POLL=1, it polls the pad itself as before.
+        // View-only leaves the pad to the PS5.
+        // Started with the session: the timer stops the pad when no session runs.
         if (!viewOnly) {
-            if (!i.acquirePad(Impl::PadPs5)) veyra::log::warn("remoteplay-input", "SDL gamepad initialization failed");
+            if (!i.acquirePad(Impl::PadPs5, QGuiApplication::focusWindow() != nullptr)) veyra::log::warn("remoteplay-input", "SDL gamepad initialization failed");
             if (!i.controllerTimer) {
                 i.controllerTimer = new QTimer(this);
                 i.controllerTimer->setTimerType(Qt::PreciseTimer);
@@ -896,12 +899,26 @@ bool QmlPlayerBridge::ps5Connect(bool startupFullscreen) {
                     auto& j = *impl_;
                     if (j.engine.remotePlayInputActive()) {
                         const bool focused = QGuiApplication::focusWindow() != nullptr;
+                        if (j.padThreadActive()) {
+                            j.padFocused.store(focused);
+                            remoteplay::ControllerState physical;
+                            bool fresh = false;
+                            {
+                                std::lock_guard lock(j.padMutex);
+                                fresh = j.padLatestSeq != j.padSeenSeq;
+                                j.padSeenSeq = j.padLatestSeq;
+                                if (fresh) physical = j.padLatest;
+                            }
+                            if (fresh && j.pollGyroCalibration(physical)) emit ps5GyroAimChanged();
+                            return;
+                        }
                         const auto physical = j.controller.poll(focused);
                         if (j.pollGyroCalibration(physical)) emit ps5GyroAimChanged();
                         j.engine.remotePlayController(physical);
                         j.controller.feedback(j.engine.remotePlayFeedback(), focused);
                     } else {
-                        j.engine.remotePlayController({}); j.releasePad(Impl::PadPs5); j.controllerTimer->stop();
+                        // The pad thread is joined first so that it cannot send after the release.
+                        j.releasePad(Impl::PadPs5); j.engine.remotePlayController({}); j.controllerTimer->stop();
                     }
                 });
             }
@@ -1113,7 +1130,7 @@ void QmlPlayerBridge::ps5Cancel() {
 }
 void QmlPlayerBridge::ps5Calibrate() {
 #ifdef VEYRA_ENABLE_REMOTEPLAY
-    const bool ok = impl_->controller.calibrate();
+    const bool ok = [&] { std::lock_guard lock(impl_->padMutex); return impl_->controller.calibrate(); }();
     impl_->ps5Status = ok ? tr("将手柄平放并保持静止：采集 120 个稳定样本完成校准；10 秒内不稳定则保留原校准。")
                           : tr("请先连接串流及带陀螺仪的电脑手柄。仅观看模式不使用电脑手柄。");
     emit notice(ok ? tr("已开始陀螺仪静止校准，请将手柄平放桌面 1 秒保持不动。")
@@ -1208,7 +1225,7 @@ void QmlPlayerBridge::tickPs5() {
             const auto& r = s.remoteStream; const auto& p = r.requestedProfile;
             message = veyra::ui::i18n::text(std::format(L"生效：{}p / {} fps / {} / 请求 {} Mbps · 实收视频 {:.1f} Mbps", p.height, p.fps,
                 p.codec == remoteplay::Codec::H264 ? L"H.264" : p.codec == remoteplay::Codec::H265Hdr ? L"H.265 HDR" : L"H.265", p.bitrateKbps / 1000, r.videoMbps));
-            const auto c = i.controller.capabilities();
+            const auto c = [&] { std::lock_guard lock(i.padMutex); return i.controller.capabilities(); }();
             if (i.ps5Form.value("viewOnly").toBool()) message += tr("\n仅观看：电脑输入已关闭，手柄由 PS5 处理。");
             else if (!c.connected) message += tr("\n未检测到电脑手柄。");
             else message += veyra::ui::i18n::text(std::format(L"\n陀螺仪 {} · 触摸板 {} · 扳机 {} · 触觉 {}{}", c.gyro && c.accel ? L"已启用" : L"不可用",
@@ -1482,7 +1499,7 @@ void QmlPlayerBridge::tickPs5Control(bool force) {
     next[QStringLiteral("state")] = state;
     next[QStringLiteral("message")] = state == QLatin1String("nopair") ? tr("还没有配对的 PS5，请在手柄面板里配对。") : uiText(st.message);
     next[QStringLiteral("keepaliveFps")] = st.keepaliveReady ? std::round(st.keepaliveFps) : -1.0;
-    const auto c = i.controller.capabilities();
+    const auto c = [&] { std::lock_guard lock(i.padMutex); return i.controller.capabilities(); }();
     next[QStringLiteral("pad")] = (i.padUsers & Impl::PadPs5Control) && c.connected ? QString::fromStdString(c.name) : QString();
     next[QStringLiteral("gyro")] = c.gyro && c.accel;
     next[QStringLiteral("touch")] = c.touch;

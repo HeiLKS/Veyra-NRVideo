@@ -73,6 +73,10 @@ private:
     mutable std::mutex mutex_;
     std::condition_variable ready_;
     std::unique_ptr<void, decltype(&CloseHandle)> frameEvent_{nullptr, &CloseHandle};
+    // Auto-reset: set by controller() when buttons, sticks, triggers or touches change,
+    // so the sender pushes that state at once instead of at its next 4 ms tick.
+    std::unique_ptr<void, decltype(&CloseHandle)> controllerEvent_{nullptr, &CloseHandle};
+    remoteplay::ControllerState lastIncoming_;
     std::jthread owner_;
     std::atomic<bool> alive_{false};
     std::atomic<bool> microphoneMuted_{false};

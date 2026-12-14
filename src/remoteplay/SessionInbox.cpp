@@ -59,6 +59,12 @@ bool SessionInbox::decodedFrameReady(Generation g){
     s.state=SessionState::Streaming;return true;
 }
 std::optional<QueuedVideo> SessionInbox::tryVideo(HostTime now){auto& s=*shared_;std::lock_guard l(s.mutex);if(!s.accepting)return {};return s.video.tryPop(now);}
+bool SessionInbox::waitForVideo(std::chrono::milliseconds timeout){
+    // Callbacks push under s.mutex; VideoIngress has its own lock and condition.
+    const auto shared=shared_;
+    {std::lock_guard l(shared->mutex);if(!shared->accepting)return false;}
+    return shared->video.waitForData(timeout);
+}
 std::optional<PcmBlock> SessionInbox::tryAudio(){auto& s=*shared_;std::lock_guard l(s.mutex);if(!s.accepting)return {};return s.audio.tryPop();}
 bool SessionInbox::queueLoginPin(uint64_t requestId,std::string_view pin){
     if(!requestId||!validLoginPin(pin))return false;

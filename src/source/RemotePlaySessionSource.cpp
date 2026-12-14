@@ -90,6 +90,9 @@ std::wstring sessionFailureDetail(const remoteplay::NativeSnapshot& native, int 
 }
 
 RemotePlaySessionSource::RemotePlaySessionSource(bool wakeOnFrame) {
+    // VEYRA_LEGACY_PAD_POLL=1: no immediate push, the state waits for the 4 ms tick (A/B).
+    if (GetEnvironmentVariableW(L"VEYRA_LEGACY_PAD_POLL", nullptr, 0) == 0)
+        controllerEvent_.reset(CreateEventW(nullptr, FALSE, FALSE, nullptr));
     if (!wakeOnFrame) return;
     frameEvent_.reset(CreateEventW(nullptr, TRUE, FALSE, nullptr));
     if (!frameEvent_) log::warn("remoteplay", std::format("frame arrival event unavailable; timer fallback active error={}", GetLastError()));
@@ -245,23 +248,38 @@ void RemotePlaySessionSource::run(std::stop_token stop, RemotePlayConnectDesc de
             auto lastFrame=std::chrono::steady_clock::now();
             // The sender is joined before the source is closed, including reconnects and exceptions.
             // Decoder and UI stalls cannot move the controller's four-millisecond clock.
+            // A changed button/stick/trigger/touch state (controllerEvent_) is sent at once;
+            // the 4 ms tick stays as keep-alive and for motion and gyro-to-stick output.
             std::jthread controllerSender;
             if(!desc.request.viewOnly)controllerSender=std::jthread([this,&source](std::stop_token cancel){
                 const auto timer=std::unique_ptr<void,decltype(&CloseHandle)>(CreateWaitableTimerExW(nullptr,nullptr,CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,TIMER_ALL_ACCESS),&CloseHandle);
                 auto due=std::chrono::steady_clock::now();
+                bool pushed=false;
                 while(!cancel.stop_requested()){
                     remoteplay::ControllerState controller;
                     {std::lock_guard lock(mutex_);controller=takeControllerLocked(remoteplay::monotonic100ns());}
                     const auto result=source.submitController(controller);
                     if(!result.ok)log::warn("remoteplay",std::format("{} code={}",result.operation,result.code));
                     const auto now=std::chrono::steady_clock::now();
-                    do{due+=std::chrono::milliseconds(4);}while(due<=now);
+                    // An immediate push keeps the tick: the keep-alive stays on its own clock.
+                    if(!pushed)do{due+=std::chrono::milliseconds(4);}while(due<=now);
                     LARGE_INTEGER timeout;timeout.QuadPart=-std::max<int64_t>(1,std::chrono::duration_cast<std::chrono::microseconds>(due-now).count())*10;
-                    if(timer&&SetWaitableTimer(timer.get(),&timeout,0,nullptr,nullptr,FALSE))WaitForSingleObject(timer.get(),10);
-                    else std::this_thread::sleep_until(due);
+                    pushed=false;
+                    if(timer&&SetWaitableTimer(timer.get(),&timeout,0,nullptr,nullptr,FALSE)){
+                        if(controllerEvent_){
+                            const HANDLE handles[2]{timer.get(),controllerEvent_.get()};
+                            pushed=WaitForMultipleObjects(2,handles,FALSE,10)==WAIT_OBJECT_0+1;
+                            if(pushed)CancelWaitableTimer(timer.get());
+                        }else WaitForSingleObject(timer.get(),10);
+                    }else if(controllerEvent_){
+                        const auto ms=std::max<int64_t>(1,std::chrono::duration_cast<std::chrono::milliseconds>(due-now).count());
+                        pushed=WaitForSingleObject(controllerEvent_.get(),DWORD(ms))==WAIT_OBJECT_0;
+                    }else std::this_thread::sleep_until(due);
                 }
             });
             auto rateStart=lastFrame;uint64_t previousReceived=receivedBase,previousDecoded=0;
+            const auto inbox=source.sessionInbox();
+            static const bool legacyDecodeSleep=GetEnvironmentVariableW(L"VEYRA_LEGACY_DECODE_SLEEP",nullptr,0)>0;
             {std::lock_guard lock(mutex_);previousDecoded=rates_.decoded;}
             auto nextNativeLog=lastFrame;
             remoteplay::NativeSnapshot native;
@@ -350,7 +368,16 @@ void RemotePlaySessionSource::run(std::stop_token stop, RemotePlayConnectDesc de
                         recovery_.message=snapshot.state==remoteplay::SessionState::LoginPinRequired?L"等待 PlayStation 登录 PIN 超时，请重新连接。":native.startupRetryAllowed?L"PlayStation 仍被串流会话占用，请结束其他串流或稍后重试；无需重新配对。":!native.automaticRetryAllowed?L"PlayStation 已结束或拒绝串流，请检查主机状态后重新连接。":L"PlayStation 串流未恢复，请检查主机及网络后点击连接；无需重新配对。";
                         recovery_.message+=sessionFailureDetail(native,snapshot.errorCode);break;
                     }
-                    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                    // Wake on the next access unit instead of a fixed sleep: without a raised
+                    // timer resolution sleep_for(1 ms) can take up to 15.6 ms. The 2 ms bound
+                    // keeps stop, PIN, microphone and recovery checks responsive.
+                    // VEYRA_LEGACY_DECODE_SLEEP=1 restores the 1 ms sleep (A/B).
+                    const auto waitStart=std::chrono::steady_clock::now();
+                    if(legacyDecodeSleep||!inbox||!inbox->waitForVideo(std::chrono::milliseconds(2))){
+                        // A closed ingress returns at once: do not spin until recovery acts.
+                        if(legacyDecodeSleep||std::chrono::steady_clock::now()-waitStart<std::chrono::microseconds(500))
+                            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                    }
                 }
             }
         }
@@ -450,6 +477,19 @@ void RemotePlaySessionSource::close() noexcept {
 }
 void RemotePlaySessionSource::controller(remoteplay::ControllerState state){
     std::lock_guard lock(mutex_);controllerStamp_=remoteplay::monotonic100ns();
+    // Motion alone does not wake the sender: it changes every poll and rides the 4 ms tick.
+    if(controllerEvent_){
+        const auto& p=lastIncoming_;
+        const bool changed=state.inputActive!=p.inputActive||state.buttons!=p.buttons||
+            state.leftX!=p.leftX||state.leftY!=p.leftY||state.rightX!=p.rightX||state.rightY!=p.rightY||
+            state.l2!=p.l2||state.r2!=p.r2||state.touches!=p.touches;
+        if(changed){
+            lastIncoming_.inputActive=state.inputActive;lastIncoming_.buttons=state.buttons;
+            lastIncoming_.leftX=state.leftX;lastIncoming_.leftY=state.leftY;lastIncoming_.rightX=state.rightX;lastIncoming_.rightY=state.rightY;
+            lastIncoming_.l2=state.l2;lastIncoming_.r2=state.r2;lastIncoming_.touches=state.touches;
+            SetEvent(controllerEvent_.get());
+        }
+    }
     // A neutral input (focus/device loss) cancels queued actions immediately.
     if(!state.inputActive){
         pendingControllers_.clear();
