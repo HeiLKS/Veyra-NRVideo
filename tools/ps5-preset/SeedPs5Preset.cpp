@@ -15,16 +15,15 @@ int wmain(int argc, wchar_t** argv) {
     const std::filesystem::path dir = argv[1];
 
     EnhancementSettings s;
-    // PS5 Remote Play 1080p on a 1440p screen: one RTX Video SR pass, Streaming
-    // family (cleans compression, Ampere+), straight to QHD. No double SR, no prescale.
+    // PS5 Remote Play 1080p on a 1440p screen: one DLSS SR pass straight to QHD.
+    // No double SR, no prescale.
     s.sr = true;
     s.srTarget = veyra::pipeline::SrTarget::Qhd;
-    s.videoSrQuality = videoSrQualityFor(VideoSrFamily::Streaming, 2);
+    s.videoSrQuality = 0; // DLSS SR
     s.srPrescale = veyra::pipeline::SrPrescale::Off;
     s.srOutput = veyra::pipeline::SrOutput::Target;
     s.dualSrEnabled = false;
-    // Streaming SR already removes the stream's compression artefacts; NR off keeps
-    // the pipeline short (lowest latency). Add an NR layer by hand if needed.
+    // NR off keeps the pipeline short (lowest latency). Add an NR layer by hand if needed.
     s.nr = false;
     // NVIDIA VFG 2X (30 -> 60 with dedup 60->30), medium quality, 720p flow, NVIDIA optical flow.
     s.multiplier = 2;
@@ -35,7 +34,7 @@ int wmain(int argc, wchar_t** argv) {
 
     PresetEntry e;
     e.name = L"PS5 Stream · Latence + Qualité";
-    e.note = L"SR Streaming → 2560×1440 · VFG 2X · flux 720p";
+    e.note = L"DLSS SR → 2560×1440 · VFG 2X · flux 720p";
     e.kind = ChainMode::List;
     e.contents = presetContentMask(PresetContent::Chain) | presetContentMask(PresetContent::FrameGeneration);
     e.chain = toChain(s);
