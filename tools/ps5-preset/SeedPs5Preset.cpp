@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Seeds the "PS5 Stream · Latence + Qualité" preset into a Veyra data
-// directory (presets.v1) through the PresetLibrary API, makes it the default
-// preset and exports it as an importable file. Leaves every other preset as is.
+// directory (presets.v1) through the PresetLibrary API, does not make it the startup default
+// and exports it as an importable file. Leaves every other preset as is.
 //   veyra_ps5_preset_seed <data-dir> [export-file]
 #include "veyra/engine/PresetLibrary.h"
 
@@ -15,9 +15,8 @@ int wmain(int argc, wchar_t** argv) {
     const std::filesystem::path dir = argv[1];
 
     EnhancementSettings s;
-    // PS5 Remote Play 1080p on a 1440p screen: one DLSS SR pass straight to QHD.
-    // No double SR, no prescale.
-    s.sr = true;
+    // SR stays off by user choice; if turned on later: one DLSS SR pass to QHD, no prescale.
+    s.sr = false; // user choice: no SR (SR artefacts on this stream)
     s.srTarget = veyra::pipeline::SrTarget::Qhd;
     s.videoSrQuality = 0; // DLSS SR
     s.srPrescale = veyra::pipeline::SrPrescale::Off;
@@ -34,7 +33,7 @@ int wmain(int argc, wchar_t** argv) {
 
     PresetEntry e;
     e.name = L"PS5 Stream · Latence + Qualité";
-    e.note = L"DLSS SR → 2560×1440 · VFG 2X · flux 720p";
+    e.note = L"Sans SR · VFG 2X · flux 720p";
     e.kind = ChainMode::List;
     e.contents = presetContentMask(PresetContent::Chain) | presetContentMask(PresetContent::FrameGeneration);
     e.chain = toChain(s);
@@ -47,7 +46,8 @@ int wmain(int argc, wchar_t** argv) {
     if (!lib.put(e, true)) { std::fwprintf(stderr, L"put: %ls\n", lib.error().c_str()); return 4; }
     size_t index = 0;
     for (; index < lib.entries().size(); ++index) if (lib.entries()[index].name == e.name) break;
-    if (index == lib.entries().size() || !lib.setDefault(index) || !lib.save()) {
+    // Not a startup default: the user's own saved session must win at every launch.
+    if (index == lib.entries().size() || !lib.clearDefault() || !lib.save()) {
         std::fwprintf(stderr, L"save: %ls\n", lib.error().c_str()); return 5;
     }
     if (argc > 2 && !lib.exportEntry(index, argv[2])) { std::fwprintf(stderr, L"export: %ls\n", lib.error().c_str()); return 6; }
